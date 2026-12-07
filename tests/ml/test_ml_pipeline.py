@@ -65,6 +65,8 @@ def test_training_evaluation_and_recursive_forecasting(tmp_path: Path):
     assert Path(best.artifact_path).exists()
     assert best.metrics["r2_score"] > 0.65
     assert best.metrics["mae"] >= 0.0
+    assert len(best.feature_importances) > 0
+    assert abs(sum(f["importance_pct"] for f in best.feature_importances) - 100.0) <= 100.0
 
     cleaned, _ = clean_energy_dataframe(one_meter)
     preds = forecast_future_consumption(best.artifact_path, cleaned, horizon="24h")

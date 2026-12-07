@@ -12,6 +12,7 @@ from sklearn.model_selection import TimeSeriesSplit
 
 from ml_engine.evaluation.metrics import (
     evaluate_predictions,
+    extract_feature_importances,
     save_actual_vs_predicted_plot,
 )
 from ml_engine.feature_engineering.features import (
@@ -37,6 +38,7 @@ class ModelTrainingOutput:
     training_seconds: float
     is_best: bool
     actual_vs_predicted: list[dict[str, Any]]
+    feature_importances: list[dict[str, Any]]
 
 
 def train_and_evaluate_models(
@@ -86,6 +88,7 @@ def train_and_evaluate_models(
 
         metrics = evaluate_predictions(y_test, y_pred)
         cv_rmse = round(float(np.mean(cv_rmses)) if cv_rmses else metrics["rmse"], 4)
+        importances = extract_feature_importances(estimator, feature_cols)
 
         artifact_path = save_dir / f"{meter_tag}_{key}.joblib"
         payload = {
@@ -96,6 +99,7 @@ def train_and_evaluate_models(
             "metrics": metrics,
             "cv_rmse": cv_rmse,
             "residual_std": metrics["residual_std"],
+            "feature_importances": importances,
             "train_rows": len(train_df),
             "test_rows": len(test_df),
         }
@@ -135,6 +139,7 @@ def train_and_evaluate_models(
                 training_seconds=elapsed,
                 is_best=False,
                 actual_vs_predicted=comparison,
+                feature_importances=importances,
             )
         )
 
