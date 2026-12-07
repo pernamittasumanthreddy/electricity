@@ -132,11 +132,42 @@ export const TariffsProfilePage: React.FC = () => {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Tariff Configurator */}
           <form onSubmit={handleSaveTariff} className="energy-panel rounded-2xl p-6 lg:col-span-7">
-            <div className="flex items-center gap-2">
-              <DollarSign className="h-5 w-5 text-[#B7F56A]" />
-              <h2 className="font-display text-lg font-semibold">
-                Configure User-Defined Electricity Tariff
-              </h2>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <DollarSign className="h-5 w-5 text-[#B7F56A]" />
+                <h2 className="font-display text-lg font-semibold">
+                  Configure User-Defined Electricity Tariff
+                </h2>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                { label: "Standard TOU", flat: 0.14, peak: 0.22, offPeak: 0.09, start: 17, end: 21, tou: true },
+                { label: "Commercial Peak", flat: 0.16, peak: 0.28, offPeak: 0.1, start: 14, end: 20, tou: true },
+                { label: "Night Saver", flat: 0.13, peak: 0.21, offPeak: 0.06, start: 16, end: 22, tou: true },
+                { label: "Flat Rate", flat: 0.15, peak: 0.15, offPeak: 0.15, start: 17, end: 21, tou: false },
+              ].map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() =>
+                    setTariffForm({
+                      ...tariffForm,
+                      name: `${preset.label} Plan`,
+                      flat_rate_per_kwh: preset.flat,
+                      peak_rate_per_kwh: preset.peak,
+                      off_peak_rate_per_kwh: preset.offPeak,
+                      peak_start_hour: preset.start,
+                      peak_end_hour: preset.end,
+                      use_time_of_use: preset.tou,
+                    })
+                  }
+                  className="rounded-full border border-[#303B2F] bg-[#101510] px-3 py-1 text-[11px] text-[#A3AD9F] transition hover:border-[#B7F56A] hover:text-[#B7F56A]"
+                >
+                  {preset.label}
+                </button>
+              ))}
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
