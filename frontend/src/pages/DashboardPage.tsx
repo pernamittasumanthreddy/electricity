@@ -9,10 +9,6 @@ import {
   Zap,
 } from "lucide-react";
 import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
   CartesianGrid,
   Legend,
   Line,
@@ -23,6 +19,11 @@ import {
   YAxis,
 } from "recharts";
 import { CircularEnergyGauge, PageTransition } from "../animations/motion";
+import { ActualVsPredictedChart } from "../charts/ActualVsPredictedChart";
+import { CHART_AXIS_PROPS, CHART_GRID_PROPS, CHART_TOOLTIP_STYLE } from "../charts/chartTheme";
+import { ConsumptionAreaChart } from "../charts/ConsumptionAreaChart";
+import { HourlyLoadBarChart } from "../charts/HourlyLoadBarChart";
+import { PeakHeatmapGrid } from "../charts/PeakHeatmapGrid";
 import { DashboardLayout } from "../layouts/DashboardLayout";
 import { analyticsApi, energyApi, reportsApi } from "../services/api";
 import type {
@@ -89,11 +90,6 @@ export const DashboardPage: React.FC = () => {
       setDownloading(null);
     }
   };
-
-  const maxHeatmapVal = Math.max(
-    1,
-    ...(peakData?.heatmap.flatMap((d) => d.hours.map((h) => h.avg_kwh)) || [1])
-  );
 
   const sym = overview?.currency_symbol || "$";
 
@@ -248,34 +244,7 @@ export const DashboardPage: React.FC = () => {
                 </div>
 
                 <div className="mt-6 h-72 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={series}>
-                      <defs>
-                        <linearGradient id="kwhGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#B7F56A" stopOpacity={0.35} />
-                          <stop offset="95%" stopColor="#B7F56A" stopOpacity={0} />
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid stroke="#303B2F" strokeDasharray="3 3" vertical={false} />
-                      <XAxis dataKey="label" stroke="#A3AD9F" fontSize={11} />
-                      <YAxis stroke="#A3AD9F" fontSize={11} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#101510",
-                          borderColor: "#303B2F",
-                          borderRadius: "12px",
-                        }}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="consumption_kwh"
-                        name="Consumption (kWh)"
-                        stroke="#B7F56A"
-                        strokeWidth={2.2}
-                        fill="url(#kwhGrad)"
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
+                  <ConsumptionAreaChart data={series} gradientId="kwhGrad" />
                 </div>
               </div>
 
@@ -289,43 +258,7 @@ export const DashboardPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="mt-6 h-72 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={avp}>
-                      <CartesianGrid stroke="#303B2F" strokeDasharray="3 3" vertical={false} />
-                      <XAxis
-                        dataKey="timestamp"
-                        tickFormatter={(v) => String(v).slice(11, 16)}
-                        stroke="#A3AD9F"
-                        fontSize={10}
-                      />
-                      <YAxis stroke="#A3AD9F" fontSize={11} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#101510",
-                          borderColor: "#303B2F",
-                          borderRadius: "12px",
-                        }}
-                      />
-                      <Legend />
-                      <Line
-                        type="monotone"
-                        dataKey="actual_kwh"
-                        name="Actual kWh"
-                        stroke="#F5F7F0"
-                        strokeWidth={2}
-                        dot={false}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="predicted_kwh"
-                        name="Predicted kWh"
-                        stroke="#B7F56A"
-                        strokeWidth={2}
-                        strokeDasharray="4 4"
-                        dot={false}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  <ActualVsPredictedChart data={avp} />
                 </div>
               </div>
             </div>
@@ -376,21 +309,7 @@ export const DashboardPage: React.FC = () => {
                 </div>
 
                 <div className="mt-5 h-56 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={peakData?.peak_hours || []}>
-                      <CartesianGrid stroke="#303B2F" strokeDasharray="3 3" vertical={false} />
-                      <XAxis dataKey="label" stroke="#A3AD9F" fontSize={10} interval={2} />
-                      <YAxis stroke="#A3AD9F" fontSize={11} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#101510",
-                          borderColor: "#303B2F",
-                          borderRadius: "12px",
-                        }}
-                      />
-                      <Bar dataKey="avg_kwh" name="Avg Hourly kWh" fill="#B7F56A" radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  <HourlyLoadBarChart data={peakData?.peak_hours || []} />
                 </div>
               </div>
 
@@ -405,16 +324,10 @@ export const DashboardPage: React.FC = () => {
                 <div className="mt-6 h-72 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={peakData?.weekday_vs_weekend || []}>
-                      <CartesianGrid stroke="#303B2F" strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid {...CHART_GRID_PROPS} />
                       <XAxis dataKey="hour" stroke="#A3AD9F" fontSize={10} interval={2} />
-                      <YAxis stroke="#A3AD9F" fontSize={11} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#101510",
-                          borderColor: "#303B2F",
-                          borderRadius: "12px",
-                        }}
-                      />
+                      <YAxis {...CHART_AXIS_PROPS} />
+                      <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                       <Legend />
                       <Line
                         type="monotone"
@@ -448,36 +361,8 @@ export const DashboardPage: React.FC = () => {
                 <p className="text-xs text-[#A3AD9F]">
                   Brighter lime cells identify recurring high-demand windows across the week
                 </p>
-                <div className="mt-5 min-w-[600px] space-y-1.5">
-                  <div className="grid grid-cols-[44px_repeat(24,minmax(0,1fr))] gap-1 text-[9px] text-[#A3AD9F]">
-                    <span />
-                    {Array.from({ length: 24 }, (_, h) => (
-                      <span key={h} className="text-center">
-                        {h % 3 === 0 ? `${h}` : ""}
-                      </span>
-                    ))}
-                  </div>
-                  {peakData?.heatmap.map((row) => (
-                    <div
-                      key={row.day}
-                      className="grid grid-cols-[44px_repeat(24,minmax(0,1fr))] items-center gap-1"
-                    >
-                      <span className="font-mono text-[11px] text-[#A3AD9F]">{row.day}</span>
-                      {row.hours.map((cell) => {
-                        const alpha = Math.max(0.12, cell.avg_kwh / maxHeatmapVal);
-                        return (
-                          <div
-                            key={cell.hour}
-                            title={`${row.day} ${String(cell.hour).padStart(2, "0")}:00 — ${cell.avg_kwh} kWh`}
-                            className="h-6 rounded-md border border-[#303B2F]/40 transition hover:scale-110"
-                            style={{
-                              backgroundColor: `rgba(183, 245, 106, ${alpha.toFixed(2)})`,
-                            }}
-                          />
-                        );
-                      })}
-                    </div>
-                  ))}
+                <div className="mt-5">
+                  <PeakHeatmapGrid rows={peakData?.heatmap || []} />
                 </div>
               </div>
 
