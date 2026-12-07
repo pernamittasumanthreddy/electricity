@@ -12,6 +12,7 @@ vi.mock("../services/api", () => ({
   },
   energyApi: {
     getMeters: vi.fn().mockResolvedValue({ data: { results: [{ id: 1, meter_code: "MTR-1", name: "HQ" }] } }),
+    getRecords: vi.fn().mockResolvedValue({ data: { results: [], next: null } }),
   },
   analyticsApi: {
     getOverview: vi.fn().mockResolvedValue({

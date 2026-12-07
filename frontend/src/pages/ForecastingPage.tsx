@@ -15,13 +15,13 @@ import {
 } from "recharts";
 import { GlowButton, PageTransition } from "../animations/motion";
 import { CHART_GRID_PROPS, CHART_TOOLTIP_STYLE } from "../charts/chartTheme";
+import { useMeters } from "../hooks/useMeters";
 import { DashboardLayout } from "../layouts/DashboardLayout";
-import { energyApi, forecastingApi } from "../services/api";
-import type { EnergyMeter, MLModelItem, PredictionBatch } from "../types";
+import { forecastingApi } from "../services/api";
+import type { MLModelItem, PredictionBatch } from "../types";
 
 export const ForecastingPage: React.FC = () => {
-  const [meters, setMeters] = useState<EnergyMeter[]>([]);
-  const [meterId, setMeterId] = useState<number | undefined>(undefined);
+  const { meters, selectedMeterId: meterId, setSelectedMeterId: setMeterId } = useMeters();
   const [models, setModels] = useState<MLModelItem[]>([]);
   const [selectedModelId, setSelectedModelId] = useState<number | undefined>(undefined);
   const [horizon, setHorizon] = useState<"24h" | "7d" | "30d">("24h");
@@ -31,14 +31,6 @@ export const ForecastingPage: React.FC = () => {
   const [training, setTraining] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
-
-  useEffect(() => {
-    energyApi.getMeters().then((res) => {
-      const list: EnergyMeter[] = res.data.results || res.data || [];
-      setMeters(list);
-      if (list.length > 0) setMeterId(list[0].id);
-    });
-  }, []);
 
   const loadModelsAndHistory = async (mId?: number) => {
     const [mRes, hRes] = await Promise.all([

@@ -91,6 +91,7 @@ vi.mock("../services/api", () => ({
         tariff: { currency_symbol: "$" },
       },
     }),
+    getRecords: vi.fn().mockResolvedValue({ data: { results: [], next: null } }),
   },
   analyticsApi: {
     getPublicPreview: vi.fn().mockResolvedValue({
