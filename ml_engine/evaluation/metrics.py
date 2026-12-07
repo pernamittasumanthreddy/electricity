@@ -48,6 +48,33 @@ def evaluate_predictions(
     }
 
 
+def extract_feature_importances(
+    estimator: Any, feature_columns: list[str], top_k: int = 8
+) -> list[dict[str, Any]]:
+    """Extract normalized feature importance weights from tree, linear, or pipeline models."""
+    target = estimator.named_steps.get("regressor", estimator) if hasattr(estimator, "named_steps") else estimator
+
+    raw_weights: np.ndarray | None = None
+    if hasattr(target, "feature_importances_"):
+        raw_weights = np.asarray(target.feature_importances_, dtype=float)
+    elif hasattr(target, "coef_"):
+        raw_weights = np.abs(np.asarray(target.coef_, dtype=float).ravel())
+
+    if raw_weights is None or len(raw_weights) != len(feature_columns):
+        return []
+
+    total = float(np.sum(raw_weights))
+    if total <= 1e-12:
+        return []
+
+    items = [
+        {"feature": col, "importance_pct": round((float(w) / total) * 100.0, 2)}
+        for col, w in zip(feature_columns, raw_weights)
+    ]
+    items.sort(key=lambda x: x["importance_pct"], reverse=True)
+    return items[:top_k]
+
+
 def save_actual_vs_predicted_plot(
     timestamps: list[str],
     y_true: np.ndarray,
