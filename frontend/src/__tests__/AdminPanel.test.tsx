@@ -30,7 +30,7 @@ describe("AdminPanelPage", () => {
       </AuthProvider>
     );
     await waitFor(() => expect(screen.getByText(/User & Role Management/i)).toBeInTheDocument());
-    expect(screen.getByText("4,320")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("4,320")).toBeInTheDocument());
     localStorage.removeItem("access_token");
   });
 });
