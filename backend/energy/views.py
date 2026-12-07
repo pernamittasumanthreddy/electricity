@@ -134,6 +134,8 @@ class CostEstimationView(APIView):
                 "daily_cost": round(daily_cost, 2),
                 "weekly_cost": round(weekly_cost, 2),
                 "monthly_cost": round(monthly_cost, 2),
+                "annual_projected_cost": round(monthly_cost * 12.0, 2),
+                "peak_kwh_share_pct": round((peak_kwh / max(total_kwh, 1e-3)) * 100.0, 1),
                 "flat_monthly_cost": round(flat_monthly_cost, 2),
                 "potential_savings_monthly": potential_savings_monthly,
             }
