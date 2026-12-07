@@ -14,6 +14,7 @@ import {
   YAxis,
 } from "recharts";
 import { GlowButton, PageTransition } from "../animations/motion";
+import { CHART_GRID_PROPS, CHART_TOOLTIP_STYLE } from "../charts/chartTheme";
 import { DashboardLayout } from "../layouts/DashboardLayout";
 import { energyApi, forecastingApi } from "../services/api";
 import type { EnergyMeter, MLModelItem, PredictionBatch } from "../types";
@@ -279,16 +280,10 @@ export const ForecastingPage: React.FC = () => {
           <div className="mt-6 h-80 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={combinedChartData}>
-                <CartesianGrid stroke="#303B2F" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid {...CHART_GRID_PROPS} />
                 <XAxis dataKey="label" stroke="#A3AD9F" fontSize={10} minTickGap={24} />
                 <YAxis stroke="#A3AD9F" fontSize={11} unit=" kWh" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#101510",
-                    borderColor: "#303B2F",
-                    borderRadius: "12px",
-                  }}
-                />
+                <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                 <Legend />
                 <Area
                   type="monotone"
@@ -374,16 +369,10 @@ export const ForecastingPage: React.FC = () => {
             <div className="mt-4 h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={modelComparisonData}>
-                  <CartesianGrid stroke="#303B2F" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid {...CHART_GRID_PROPS} />
                   <XAxis dataKey="name" stroke="#A3AD9F" fontSize={10} />
                   <YAxis stroke="#A3AD9F" fontSize={11} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#101510",
-                      borderColor: "#303B2F",
-                      borderRadius: "12px",
-                    }}
-                  />
+                  <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                   <Legend />
                   <Bar dataKey="rmse" name="RMSE (kWh)" fill="#B7F56A" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="mae" name="MAE (kWh)" fill="#A3AD9F" radius={[4, 4, 0, 0]} />
