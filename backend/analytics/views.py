@@ -467,3 +467,71 @@ class PublicLandingPreviewView(APIView):
                 "series": preview_series,
             }
         )
+
+
+class MeterComparisonView(APIView):
+    """Compare demand profiles, load factors, anomalies, and monthly cost across all active meters."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        tariff = get_active_tariff(request.user)
+        meters = EnergyMeter.objects.filter(is_active=True).order_by("meter_code")
+        summaries = []
+        hourly_overlay = [{"hour": f"{h:02d}:00"} for h in range(24)]
+
+        for meter in meters:
+            df = _get_meter_records_df(meter.id, days=30)
+            if df.empty:
+                summaries.append(
+                    {
+                        "meter_id": meter.id,
+                        "meter_code": meter.meter_code,
+                        "name": meter.name,
+                        "meter_type": meter.meter_type,
+                        "avg_daily_kwh": 0.0,
+                        "peak_kw": 0.0,
+                        "load_factor_pct": 0.0,
+                        "monthly_cost": 0.0,
+                        "open_anomalies": 0,
+                    }
+                )
+                continue
+
+            df["hour"] = df["timestamp"].dt.hour
+            days_span = max(len(df) / 24.0, 1.0)
+            total_kwh = float(df["consumption_kwh"].sum())
+            mean_kw = float(df["consumption_kwh"].mean())
+            peak_kw = float(df["consumption_kwh"].max())
+            load_factor = (mean_kw / max(peak_kw, 1e-3)) * 100.0
+            tou_sum = sum(
+                estimate_cost_for_kwh(row.consumption_kwh, tariff, int(row.hour))
+                for row in df.itertuples()
+            )
+            monthly_cost = (tou_sum / days_span) * 30.0
+            open_anomalies = AnomalyRecord.objects.filter(meter=meter, is_resolved=False).count()
+
+            summaries.append(
+                {
+                    "meter_id": meter.id,
+                    "meter_code": meter.meter_code,
+                    "name": meter.name,
+                    "meter_type": meter.meter_type,
+                    "avg_daily_kwh": round(total_kwh / days_span, 2),
+                    "peak_kw": round(peak_kw, 2),
+                    "load_factor_pct": round(load_factor, 1),
+                    "monthly_cost": round(monthly_cost, 2),
+                    "open_anomalies": open_anomalies,
+                }
+            )
+
+            by_hour = df.groupby("hour")["consumption_kwh"].mean()
+            for h in range(24):
+                hourly_overlay[h][meter.meter_code] = round(float(by_hour.get(h, 0.0)), 2)
+
+        return Response(
+            {
+                "currency_symbol": tariff.currency_symbol,
+                "meters": summaries,
+                "hourly_overlay": hourly_overlay,
+            }
+        )
