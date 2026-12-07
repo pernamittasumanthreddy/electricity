@@ -1,4 +1,7 @@
+from pathlib import Path
+import joblib
 from rest_framework import serializers
+from ml_engine.evaluation.metrics import extract_feature_importances
 from .models import MLModel, ModelEvaluationResult, PredictionBatch, PredictionRecord
 
 
@@ -20,6 +23,7 @@ class ModelEvaluationSerializer(serializers.ModelSerializer):
 class MLModelSerializer(serializers.ModelSerializer):
     evaluation = ModelEvaluationSerializer(read_only=True)
     meter_code = serializers.CharField(source="meter.meter_code", read_only=True)
+    feature_importances = serializers.SerializerMethodField()
 
     class Meta:
         model = MLModel
@@ -38,7 +42,22 @@ class MLModelSerializer(serializers.ModelSerializer):
             "test_rows",
             "created_at",
             "evaluation",
+            "feature_importances",
         ]
+
+    def get_feature_importances(self, obj: MLModel) -> list[dict]:
+        path = Path(obj.artifact_path) if obj.artifact_path else None
+        if not path or not path.exists():
+            return []
+        try:
+            payload = joblib.load(path)
+            if payload.get("feature_importances"):
+                return payload["feature_importances"]
+            return extract_feature_importances(
+                payload["model"], payload.get("feature_columns", [])
+            )
+        except Exception:
+            return []
 
 
 class PredictionRecordSerializer(serializers.ModelSerializer):
