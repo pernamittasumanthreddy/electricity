@@ -14,6 +14,7 @@ from energy.models import EnergyConsumptionRecord, EnergyMeter
 from ml_engine.preprocessing.cleaner import clean_energy_dataframe
 from .models import UploadedDataset
 from .serializers import UploadedDatasetSerializer
+from .validators import DatasetValidationError, validate_csv_upload
 
 
 def _make_aware(ts):
@@ -89,15 +90,10 @@ class DatasetUploadView(APIView):
     parser_classes = [MultiPartParser, FormParser]
 
     def post(self, request):
-        uploaded_file = request.FILES.get("file")
-        if not uploaded_file:
-            return Response({"detail": "CSV file is required under field 'file'."}, status=status.HTTP_400_BAD_REQUEST)
-
-        if not uploaded_file.name.lower().endswith(".csv"):
-            return Response({"detail": "Only .csv dataset files are supported."}, status=status.HTTP_400_BAD_REQUEST)
-
-        if uploaded_file.size > 20 * 1024 * 1024:
-            return Response({"detail": "CSV file exceeds 20MB limit."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            uploaded_file = validate_csv_upload(request.FILES.get("file"))
+        except DatasetValidationError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
 
         name = (request.data.get("name") or uploaded_file.name).strip()
         meter_id = request.data.get("meter_id")
