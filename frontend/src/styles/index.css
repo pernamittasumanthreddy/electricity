@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #101510;
+  --bg-secondary: #192019;
+  --accent-primary: #B7F56A;
+  --accent-secondary: #D8FF9A;
+  --text-primary: #F5F7F0;
+  --text-muted: #A3AD9F;
+  --border-color: #303B2F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #101510;
+  color: #F5F7F0;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: #101510;
+  color: #F5F7F0;
+  overflow-x: hidden;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101510;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303B2F;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B7F56A;
+}
+
+/* Glassmorphism & energy panel primitives */
+.energy-panel {
+  background: rgba(25, 32, 25, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid #303B2F;
+}
+
+.energy-panel-hover {
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.energy-panel-hover:hover {
+  border-color: rgba(183, 245, 106, 0.5);
+  box-shadow: 0 0 32px -10px rgba(183, 245, 106, 0.28);
+}
+
+.glow-text {
+  text-shadow: 0 0 32px rgba(183, 245, 106, 0.25);
+}
+
+@keyframes slow-pulse-gradient {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08) translate(2%, -2%);
+  }
+}
+
+.animate-energy-aura {
+  animation: slow-pulse-gradient 12s ease-in-out infinite;
+}
