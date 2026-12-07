@@ -145,6 +145,11 @@ export const ForecastingPage: React.FC = () => {
     r2_pct: Number(((m.evaluation?.r2_score ?? 0) * 100).toFixed(1)),
   }));
 
+  const activeFeatureDrivers =
+    models.find((m) => m.id === selectedModelId)?.feature_importances ||
+    models.find((m) => m.is_active)?.feature_importances ||
+    [];
+
   return (
     <DashboardLayout
       title="ML Forecasting & Model Lab"
@@ -387,6 +392,39 @@ export const ForecastingPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Feature Drivers */}
+        {activeFeatureDrivers.length > 0 && (
+          <div className="energy-panel rounded-2xl p-6">
+            <h2 className="font-display text-lg font-semibold">
+              Top ML Feature Drivers
+            </h2>
+            <p className="text-xs text-[#A3AD9F]">
+              Normalized importance weights showing which temporal, lag, and weather signals drive predictions
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {activeFeatureDrivers.map((f) => (
+                <div
+                  key={f.feature}
+                  className="rounded-xl border border-[#303B2F] bg-[#101510]/70 p-3.5"
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono text-[#F5F7F0]">{f.feature}</span>
+                    <span className="font-mono font-semibold text-[#B7F56A]">
+                      {f.importance_pct}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#303B2F]">
+                    <div
+                      className="h-full rounded-full bg-[#B7F56A]"
+                      style={{ width: `${Math.min(100, f.importance_pct * 2)}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Recent Prediction History */}
         <div className="energy-panel overflow-x-auto rounded-2xl p-6">

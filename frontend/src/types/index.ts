@@ -137,6 +137,7 @@ export interface MLModelItem {
   train_rows: number;
   test_rows: number;
   created_at: string;
+  feature_importances?: { feature: string; importance_pct: number }[];
   evaluation?: {
     mae: number;
     rmse: number;
