@@ -87,6 +87,7 @@ export const analyticsApi = {
     }),
   getPeakAnalysis: (meterId?: number) =>
     api.get("/analytics/peak-analysis/", { params: meterId ? { meter_id: meterId } : {} }),
+  compareMeters: () => api.get("/analytics/compare-meters/"),
   getAdminSummary: () => api.get("/analytics/admin-summary/"),
 };
 

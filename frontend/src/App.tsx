@@ -10,6 +10,7 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { DatasetsPage } from "./pages/DatasetsPage";
 import { ForecastingPage } from "./pages/ForecastingPage";
 import { LandingPage } from "./pages/LandingPage";
+import { MeterComparisonPage } from "./pages/MeterComparisonPage";
 import { TariffsProfilePage } from "./pages/TariffsProfilePage";
 
 export const App: React.FC = () => {
@@ -36,6 +37,14 @@ export const App: React.FC = () => {
               element={
                 <ProtectedRoute>
                   <ForecastingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/compare"
+              element={
+                <ProtectedRoute>
+                  <MeterComparisonPage />
                 </ProtectedRoute>
               }
             />

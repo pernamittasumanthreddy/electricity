@@ -244,6 +244,18 @@ export interface UploadedDataset {
   created_at: string;
 }
 
+export interface MeterComparisonSummary {
+  meter_id: number;
+  meter_code: string;
+  name: string;
+  meter_type: string;
+  avg_daily_kwh: number;
+  peak_kw: number;
+  load_factor_pct: number;
+  monthly_cost: number;
+  open_anomalies: number;
+}
+
 export interface NotificationItem {
   id: number;
   title: string;

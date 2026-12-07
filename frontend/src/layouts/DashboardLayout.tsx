@@ -8,6 +8,7 @@ import {
   Cpu,
   Database,
   DollarSign,
+  GitCompare,
   LogOut,
   Menu,
   Shield,
@@ -53,6 +54,7 @@ export const DashboardLayout: React.FC<{
   const navItems = [
     { to: "/dashboard", label: "Intelligence Hub", icon: BarChart3 },
     { to: "/forecasting", label: "ML Forecasting", icon: Cpu },
+    { to: "/compare", label: "Meter Comparison", icon: GitCompare },
     { to: "/anomalies", label: "Anomalies & Insights", icon: AlertTriangle },
     { to: "/datasets", label: "Datasets & ETL", icon: Database },
     { to: "/tariffs", label: "Tariffs & Profile", icon: DollarSign },
