@@ -24,19 +24,19 @@ import { CHART_AXIS_PROPS, CHART_GRID_PROPS, CHART_TOOLTIP_STYLE } from "../char
 import { ConsumptionAreaChart } from "../charts/ConsumptionAreaChart";
 import { HourlyLoadBarChart } from "../charts/HourlyLoadBarChart";
 import { PeakHeatmapGrid } from "../charts/PeakHeatmapGrid";
+import { useMeters } from "../hooks/useMeters";
+import { TelemetryTable } from "../components/TelemetryTable";
 import { DashboardLayout } from "../layouts/DashboardLayout";
-import { analyticsApi, energyApi, reportsApi } from "../services/api";
+import { analyticsApi, reportsApi } from "../services/api";
 import type {
   ActualVsPredictedPoint,
   DashboardOverview,
-  EnergyMeter,
   PeakAnalysisData,
   SeriesPoint,
 } from "../types";
 
 export const DashboardPage: React.FC = () => {
-  const [meters, setMeters] = useState<EnergyMeter[]>([]);
-  const [selectedMeterId, setSelectedMeterId] = useState<number | undefined>(undefined);
+  const { meters, selectedMeterId, setSelectedMeterId } = useMeters();
   const [granularity, setGranularity] = useState<"hourly" | "daily" | "weekly" | "monthly">("daily");
   const [overview, setOverview] = useState<DashboardOverview | null>(null);
   const [series, setSeries] = useState<SeriesPoint[]>([]);
@@ -44,16 +44,6 @@ export const DashboardPage: React.FC = () => {
   const [peakData, setPeakData] = useState<PeakAnalysisData | null>(null);
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState<string | null>(null);
-
-  useEffect(() => {
-    energyApi.getMeters().then((res) => {
-      const list: EnergyMeter[] = res.data.results || res.data || [];
-      setMeters(list);
-      if (list.length > 0 && !selectedMeterId) {
-        setSelectedMeterId(list[0].id);
-      }
-    });
-  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -430,6 +420,8 @@ export const DashboardPage: React.FC = () => {
                 ))}
               </div>
             </div>
+
+            <TelemetryTable meterId={selectedMeterId} />
           </>
         )}
       </PageTransition>

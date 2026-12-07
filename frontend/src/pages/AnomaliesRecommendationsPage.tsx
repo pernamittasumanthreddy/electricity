@@ -1,27 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle, Lightbulb, RefreshCw, ShieldCheck } from "lucide-react";
 import { GlowButton, PageTransition } from "../animations/motion";
+import { useMeters } from "../hooks/useMeters";
 import { DashboardLayout } from "../layouts/DashboardLayout";
-import { anomaliesApi, energyApi, recommendationsApi } from "../services/api";
-import type { AnomalyItem, EnergyMeter, RecommendationItem } from "../types";
+import { anomaliesApi, recommendationsApi } from "../services/api";
+import type { AnomalyItem, RecommendationItem } from "../types";
 
 export const AnomaliesRecommendationsPage: React.FC = () => {
-  const [meters, setMeters] = useState<EnergyMeter[]>([]);
-  const [meterId, setMeterId] = useState<number | undefined>(undefined);
+  const { meters, selectedMeterId: meterId, setSelectedMeterId: setMeterId } = useMeters();
   const [anomalies, setAnomalies] = useState<AnomalyItem[]>([]);
   const [recommendations, setRecommendations] = useState<RecommendationItem[]>([]);
   const [severityFilter, setSeverityFilter] = useState<string>("ALL");
   const [scanning, setScanning] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [banner, setBanner] = useState("");
-
-  useEffect(() => {
-    energyApi.getMeters().then((res) => {
-      const list: EnergyMeter[] = res.data.results || res.data || [];
-      setMeters(list);
-      if (list.length > 0) setMeterId(list[0].id);
-    });
-  }, []);
 
   const fetchData = async (mId?: number) => {
     const [aRes, rRes] = await Promise.all([
