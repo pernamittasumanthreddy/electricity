@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-05-commercial-retail",
+  "name": "Commercial Retail HVAC Tariff",
+  "rate_per_kwh": 0.21,
+  "window_start_hour": 11,
+  "window_end_hour": 19
+}
