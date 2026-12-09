@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-14-microgrid-island",
+  "name": "Microgrid Islanding Backup Tariff",
+  "rate_per_kwh": 0.35,
+  "window_start_hour": 16,
+  "window_end_hour": 21
+}
