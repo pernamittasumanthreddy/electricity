@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-12-cold-snap-surge",
+  "name": "Winter Cold-Snap Heating Peak Tariff",
+  "rate_per_kwh": 0.31,
+  "window_start_hour": 17,
+  "window_end_hour": 21
+}
