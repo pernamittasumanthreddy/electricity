@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-01-tou-evening-peak",
+  "name": "TOU Evening Peak Tariff (17:00-21:00)",
+  "rate_per_kwh": 0.28,
+  "window_start_hour": 17,
+  "window_end_hour": 21
+}
