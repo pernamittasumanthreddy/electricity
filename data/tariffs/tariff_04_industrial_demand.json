@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-04-industrial-demand",
+  "name": "Industrial Three-Phase Demand Tariff",
+  "rate_per_kwh": 0.14,
+  "window_start_hour": 9,
+  "window_end_hour": 18
+}
