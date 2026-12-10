@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-13-heatwave-cooling",
+  "name": "Summer Heatwave Cooling Peak Tariff",
+  "rate_per_kwh": 0.33,
+  "window_start_hour": 14,
+  "window_end_hour": 20
+}
