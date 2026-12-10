@@ -1,0 +1,9 @@
+{
+  "title": "Smart Grid Telemetry",
+  "panels": [
+    "Total kWh",
+    "Peak Load Factor",
+    "Open Anomalies",
+    "Model RMSE"
+  ]
+}
