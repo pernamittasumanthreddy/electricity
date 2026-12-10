@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-08-ev-smart-charging",
+  "name": "EV Overnight Smart Charging Tariff",
+  "rate_per_kwh": 0.08,
+  "window_start_hour": 1,
+  "window_end_hour": 5
+}
