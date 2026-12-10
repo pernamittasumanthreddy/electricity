@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-03-tou-shoulder-midday",
+  "name": "TOU Midday Shoulder Tariff",
+  "rate_per_kwh": 0.16,
+  "window_start_hour": 10,
+  "window_end_hour": 15
+}
