@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-06-residential-tier1",
+  "name": "Residential Lifeline Tier 1 Tariff",
+  "rate_per_kwh": 0.11,
+  "window_start_hour": 6,
+  "window_end_hour": 22
+}
