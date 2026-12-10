@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-02-tou-off-peak-night",
+  "name": "TOU Off-Peak Night Tariff (23:00-06:00)",
+  "rate_per_kwh": 0.09,
+  "window_start_hour": 0,
+  "window_end_hour": 5
+}
