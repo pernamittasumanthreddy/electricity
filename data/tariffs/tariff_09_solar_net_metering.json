@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-09-solar-net-metering",
+  "name": "Solar Rooftop Net-Metering Export Credit",
+  "rate_per_kwh": 0.12,
+  "window_start_hour": 10,
+  "window_end_hour": 16
+}
