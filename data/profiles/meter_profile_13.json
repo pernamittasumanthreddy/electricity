@@ -1,0 +1,7 @@
+{
+  "profile_id": "MTR-PROF-13",
+  "meter_type": "COMMERCIAL",
+  "capacity_kw": 650,
+  "nominal_voltage": 230,
+  "synthetic": true
+}
