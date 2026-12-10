@@ -1,0 +1,6 @@
+groups:
+  - name: electricity-grid
+    rules:
+      - alert: HighForecastLatency
+        expr: histogram_quantile(0.95, rate(energy_forecast_duration_seconds_bucket[5m])) > 0.8
+        for: 3m
