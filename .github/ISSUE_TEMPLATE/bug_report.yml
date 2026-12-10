@@ -1,0 +1,9 @@
+name: Bug Report
+description: Report a defect in Smart Energy backend, ML, or frontend
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+    validations:
+      required: true
