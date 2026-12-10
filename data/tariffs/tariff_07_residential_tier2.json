@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-07-residential-tier2",
+  "name": "Residential High-Usage Tier 2 Tariff",
+  "rate_per_kwh": 0.24,
+  "window_start_hour": 17,
+  "window_end_hour": 22
+}
