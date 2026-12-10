@@ -1,0 +1,7 @@
+{
+  "tariff_id": "grid-11-power-factor-penalty",
+  "name": "Reactive Power Factor Surcharge Rule",
+  "rate_per_kwh": 0.26,
+  "window_start_hour": 12,
+  "window_end_hour": 20
+}
