@@ -1,0 +1,7 @@
+{
+  "profile_id": "MTR-PROF-08",
+  "meter_type": "SOLAR",
+  "capacity_kw": 400,
+  "nominal_voltage": 230,
+  "synthetic": true
+}
