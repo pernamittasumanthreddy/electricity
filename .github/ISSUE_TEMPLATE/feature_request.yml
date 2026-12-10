@@ -1,0 +1,7 @@
+name: Feature Request
+description: Propose a new tariff, forecasting, or telemetry UI feature
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
