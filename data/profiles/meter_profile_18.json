@@ -1,0 +1,7 @@
+{
+  "profile_id": "MTR-PROF-18",
+  "meter_type": "RESIDENTIAL",
+  "capacity_kw": 900,
+  "nominal_voltage": 230,
+  "synthetic": true
+}
