@@ -1,0 +1,7 @@
+{
+  "benchmark_id": "grid-bench-04",
+  "horizon_hours": 120,
+  "sample_records": 700,
+  "target_max_mape_pct": 12.0,
+  "synthetic": true
+}
